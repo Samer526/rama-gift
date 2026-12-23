@@ -178,5 +178,16 @@ $('count').textContent=q===3?'ذكرى كريسمس إلك ♥':'اختبار ا
 if(q===3){$('question').textContent='هالمفتاح إلك يا راما 🔑';button('answers','لوّني مفتاحك واحفظيه ذكرى ♥',()=>{$('intro').close();group=1;show(14);tool(0)});return}
 let [question,answers,replies]=questions[q];$('question').textContent=question;answers.forEach((a,i)=>button('answers',a,()=>{q++;ask(replies[i])}))}
 show(14);tool(0);choose(color);mix();start();let ready=Promise.all([prepare(15),prepare(16)])
-</script></html>
+</script><script>
+(()=>{if(location.protocol!=='https:'||location.hostname!=='samer526.github.io')return
+const id='rg526c9b82',hit=async type=>{let r=await fetch('https://countapi.mileshilliard.com/api/v1/hit/'+id+type,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true});if(!r.ok||!Number.isFinite(Number((await r.json()).value)))throw Error()}
+function count(){if(document.visibilityState!=='visible')return
+document.removeEventListener('visibilitychange',count)
+hit('views').catch(()=>{})
+async function unique(){if(localStorage.getItem(id))return;await hit('visitors');localStorage.setItem(id,'1')}
+;(navigator.locks?navigator.locks.request(id,unique):unique()).catch(()=>{})}
+document.addEventListener('visibilitychange',count);count()})()
+</script>
+</html>
+
 

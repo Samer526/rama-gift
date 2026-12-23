@@ -1,0 +1,10 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إحصائيات الدفتر</title>
+<style>body{margin:0;background:#faf5ed;color:#20493f;font:16px/1.7 Tahoma,Arial}main{max-width:540px;margin:9vh auto;padding:20px;text-align:center}section{display:flex;gap:12px}div{flex:1;background:white;padding:22px 6px;border-radius:20px;box-shadow:0 5px 20px #50352009}b{display:block;font-size:36px}button{border:0;border-radius:24px;background:#146654;color:white;font:inherit;padding:9px 32px;cursor:pointer}p{font-size:14px}small{color:#76554c}</style>
+<main><h1>زيارات دفتر راما</h1><section><div>زوّار تقريبيّون<b id="visitors">…</b></div><div>مرّات فتح الدفتر<b id="views">…</b></div></section><p id="status" role="status"></p><button onclick="refresh()">تحديث الأرقام</button><p>من وقت تفعيل العدّاد. كل متصفّح بينحسب مرّة، وإعادة تحميل الدفتر بتزيد عدد الفتحات فقط. فتح هالصفحة ما بيزيد العدّاد.</p><small>الأرقام عامة وقابلة للتعديل عبر CountAPI. ما بتبيّن مين فتح الهدية.</small></main>
+<script>
+async function refresh(){let status=document.getElementById('status');status.textContent='عم نحدّث الأرقام…'
+try{let results=await Promise.all(['visitors','views'].map(async k=>{let r=await fetch('https://countapi.mileshilliard.com/api/v1/get/rg526c9b82'+k,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});let d=await r.json();if(r.status===404&&d.error==='Key not found')return 0;if(!r.ok||!Number.isFinite(Number(d.value)))throw Error();return d.value}))
+document.querySelectorAll('b').forEach((el,i)=>el.textContent=results[i]);status.textContent='آخر تحديث '+new Date().toLocaleTimeString('ar')}
+catch{status.textContent='تعذّر تحديث الأرقام، جرّب مرة تانية.'}}
+refresh()
+</script></html>
